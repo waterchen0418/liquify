@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>推肉肉小工具 / Liquify — 手臂、雙下巴、腰線，三十秒調好</title>
-<meta name="description" content="推肉肉小工具（Liquify）是一個只做一件事的 iOS 修圖 App：在三十秒內微調照片裡的手臂、雙下巴或腰線。自動偵測五官後提供小臉、瘦下巴、大眼、縮鼻、磨皮五條滑桿，也可以用筆刷手動推移。全部在裝置上運算，不需要相簿讀取權限，一次付清不是訂閱。">
+<title>推肉肉小工具 / Liquify — 手臂、雙下巴、腰線，推一點點就好</title>
+<meta name="description" content="推肉肉小工具（Liquify）是一個只做一件事的 iOS 修圖 App：只微調照片裡的手臂、雙下巴或腰線，推一點點就好，不動整張照片。自動偵測五官後提供小臉、瘦下巴、大眼、縮鼻、磨皮五條滑桿，也可以用筆刷手動推移。全部在裝置上運算，不需要相簿讀取權限，一次付清不是訂閱。">
 <link rel="canonical" href="https://sharonchen.design/liquify/">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEX//d3++Nz79Nv69Nv59Nv489v38tvH09VYi8kwccQvcMQub8Qtb8Qsb8Qna8MfZsLju5MsAAAC+klEQVR42s2VS0wTURSGz52iQg3MnSE2oKEPQSTYh9B0YzBIBFkYUTC4clMXsNA1cefakODaxgg7TUVZuDC+EkVJNASIQUgEKR2QpAWZubc22oD0upgH7XSoS+1q2vn6n3Pu+f8ZFITiHw7+DSAWAqg2WNus/xT8alwDlAAAHBW+vyCYhgLTAJxnO9IXpb38tPbXIADEFEcYYTkqhQJ0e8xxTWByhIZq4obCFUGov0TsovL8Hv/zpjAgi1uiHJnxawC3ej3MFiM43W8XOkHsy0YEVtJvF5MrcbUEtyqNoGYAFkv3HFxzPeI86vWDW04DmNVaXkp7P2kDsFgX71NLIGLMVAugD4g8lC9+ktz8VXfxo5Z4rAHMGuD3vymuUBNOqQDDs5ZAFlMVyJ4ajxdfN0+J5T2kAyvJLkuA6UB62PL+/JAfAGyHAdjZhV9VhT2GomVE84PwWSochJxw+TQF2CKODDYDi48bEjrAWtABc42d9m5mOArmHlJzjbXXbgBdAVDGUVqaD9D56sQuwFoE0xw7p3tYbi7oQmu+wLf7fF5w1oad+UBqvSs/egyZzKDvx/CDaV+U4TyAId6kUD+eEz0Ap/ei6Zz8vC/nHIBvUPLHRFtIjYMK2N4/MZkTTf7+ktkt4WwIp8y7CFT4DAVutTVhXhY35RATugI3Swv9IDUGDD94z8cLHVVevV5GVMD26hmy8PvEvg9aCYsW1TbL/aoC35iosopFJlVGgAPgJirclrmZ09ONLmDLYFCGAbi8J8xej2JcHGCY/EWBPSVFgexe8Xchoip4rdtkR4iWrBy3ycsgenSAp5IWPWKPIQ8ALJGODpBHVWSJ+N85VYC4+hRlaRlKevBdhQoD8milK/bjMv+RaiVo8jYIvR2wPaRkB8GhCAObb89VDCobPt0wm9KxNgyCkhwR2/HG2PHuQzfuKMmRSrcO2AJTy4wAqmvbjAPXNDnTGYhKdWfk+G4ukAdhYDF1XK7pZTwU0L4gy1czd3LaWPp/8O7+A1zBDGA+sEx8AAAAAElFTkSuQmCC">
 <style>
@@ -46,8 +46,8 @@
     .hero { gap: 14px; }
     .appicon { width: 60px; height: 60px; border-radius: 13px; }
   }
-  .tagline { font-size: 1.15rem; color: var(--ink-soft); margin: 0 0 2.2em; }
   h1 { font-size: 2.1rem; line-height: 1.3; margin: 0 0 0.3em; letter-spacing: -0.015em; }
+  .tagline { font-size: 1.15rem; color: var(--ink-soft); margin: 0 0 2.2em; }
   h2 {
     font-size: 1.2rem;
     margin: 2.6em 0 0.6em;
@@ -106,6 +106,8 @@
 <main>
 
   <nav class="langs" id="langs" hidden>
+    <!-- 初始值要跟最下面 show('en') 一致 —— 不然 JS 跑起來之前，
+         螢幕閱讀器會聽到「中文已選取」，但畫面上是英文。 -->
     <button type="button" data-pick="zh" aria-pressed="false">中文</button>
     <button type="button" data-pick="en" aria-pressed="true">English</button>
   </nav>
@@ -116,21 +118,21 @@
       <div class="appicon" role="img" aria-label="Liquify app icon"></div>
       <h1>Liquify</h1>
     </div>
-    <p class="tagline">Arms, chin, waistline — sorted in 30 seconds. An iOS app.</p>
+    <p class="tagline">Arms, chin, waistline — just a little. An iOS app.</p>
 
     <div class="summary">
       <p>
         A photo editor that <strong>does one thing</strong>: nudge the one part of a photo
         you are not happy with. No sign-up, no ads, no subscription. Everything runs on
-        your iPhone.
+        your own device.
       </p>
     </div>
 
     <h2>The problem it solves</h2>
     <p>
       You just took a photo you mostly like, but an arm looks heavier than you remember,
-      or the angle gave you a second chin. You want to fix that one part and be done in
-      half a minute.
+      or the angle gave you a second chin. You want to push that one part a little, and leave the rest of the photo
+      exactly as it is.
     </p>
     <p>
       Almost every photo app has a liquify tool, but it is buried in a long pipeline —
@@ -155,15 +157,17 @@
     </p>
 
     <h3>Manual brush (body, clothes, background — anywhere)</h3>
-    <p>Drag with a finger. Four modes:</p>
+    <p>Drag with a finger. Five modes:</p>
     <ul>
       <li><strong>Push</strong> — move pixels in the direction of your finger</li>
       <li><strong>Shrink</strong> — pull inward</li>
       <li><strong>Grow</strong> — push outward</li>
+      <li><strong>Smooth</strong> — soften only the spots you paint, leaving eyes, brows and lips sharp</li>
       <li><strong>Restore</strong> — gradually undo an area you painted</li>
     </ul>
     <p>
-      Brush size and strength each have a slider. At any point,
+      Brush size and strength each have a slider, and you can pinch to zoom up to 8×
+      for small details. At any point,
       <strong>hold "Original" to compare against the untouched photo</strong> and release
       to go back — the thing you need most when you have gone too far.
     </p>
@@ -181,7 +185,7 @@
     <h2>Privacy</h2>
     <p>
       <strong>Your photos never leave your device.</strong> The editing is done by the
-      iPhone's own graphics chip, and no image data is transmitted at any point. It works
+      device's own graphics chip, and no image data is transmitted at any point. It works
       in airplane mode.
     </p>
     <p>
@@ -203,7 +207,11 @@
     <p>
       The free tier exports two photos a day with no other limits — no watermark, no
       restricted brushes or sliders. Unlocking removes the daily limit and includes future
-      updates. The actual price is shown in your region's App Store.
+      updates.
+    </p>
+    <p>
+      <strong>Unlimited exports cost US$4.99, once.</strong> There is no monthly or yearly
+      plan at all. The price shown in your own region's App Store is the one that applies.
     </p>
 
     <h2>Export</h2>
@@ -225,16 +233,19 @@
       <li>Anyone needing a full retouching workflow (grading, masking, compositing)</li>
       <li>Anyone who wants filters and stylised looks</li>
       <li>Android users — iOS only</li>
-      <li>iPad users — it installs, but the layout is designed for iPhone</li>
+      <li>Anyone wanting one-tap "make me look good" automation — you choose what moves, and how much</li>
     </ul>
 
     <h2>Requirements</h2>
-    <p>iPhone, iOS 17.0 or later. Available in English, 繁體中文, 日本語 and 한국어.</p>
+    <p>
+      iPhone and iPad, iOS and iPadOS 17.0 or later. Available in English, 繁體中文,
+      日本語, 한국어 and Deutsch.
+    </p>
 
     <h2>Questions people ask</h2>
     <dl>
       <dt>Are my photos uploaded anywhere?</dt>
-      <dd>No. Everything runs on your iPhone. It works in airplane mode.</dd>
+      <dd>No. Everything runs on your own iPhone or iPad. It works in airplane mode.</dd>
 
       <dt>Do I need an account?</dt>
       <dd>No. There is no account system.</dd>
@@ -252,6 +263,12 @@
       <dt>What if I overdo it?</dt>
       <dd>There is undo and redo, and you can hold "Original" to compare at any time. Your
           original photo is never overwritten.</dd>
+
+      <dt>Does it work on iPad?</dt>
+      <dd>Yes, on iPad with iPadOS 17.0 or later. A landscape photo fills the screen rather than sitting in a frame.</dd>
+
+      <dt>How much does it cost?</dt>
+      <dd>Downloading is free, with two exports a day. Removing that limit is a one-time US$4.99 purchase — not a subscription.</dd>
 
       <dt>Is there an Android version?</dt>
       <dd>No, iOS only.</dd>
@@ -275,19 +292,19 @@
       <div class="appicon" role="img" aria-label="推肉肉小工具 app icon"></div>
       <h1>推肉肉小工具</h1>
     </div>
-    <p class="tagline">手臂、雙下巴、腰線，三十秒調好。iOS App。</p>
+    <p class="tagline">手臂、雙下巴、腰線，推一點點就好。iOS App。</p>
 
     <div class="summary">
       <p>
         一個<strong>只做一件事</strong>的修圖 App：微調照片裡你不滿意的那一小塊。
-        沒有註冊、沒有廣告、沒有訂閱。所有運算在你的 iPhone 上完成。
+        沒有註冊、沒有廣告、沒有訂閱。所有運算都在你自己的裝置上完成。
       </p>
     </div>
 
     <h2>它解決什麼問題</h2>
     <p>
       你剛拍了一張還不錯的照片，但手臂看起來比記憶中粗一點，或者角度讓下巴多了一層。
-      你想調的就是那一小塊，三十秒內結束。
+      你想調的就是那一小塊，推一點點就好，其他地方一動都不要動。
     </p>
     <p>
       現有的修圖 App 幾乎都有液化功能，但它被包在冗長的流程裡 —— 要註冊、要看廣告、
@@ -309,15 +326,17 @@
     <p>不用自己判斷該推哪裡、推多少。偵測不到臉時這一頁會明白告訴你。</p>
 
     <h3>手動筆刷（身體、衣服、背景都可以）</h3>
-    <p>手指直接塗抹，四種模式：</p>
+    <p>手指直接塗抹，五種模式：</p>
     <ul>
       <li><strong>推移</strong> —— 把像素往手指移動的方向推</li>
       <li><strong>縮小</strong> —— 朝中心收縮</li>
       <li><strong>放大</strong> —— 往外擴張</li>
+      <li><strong>手動磨皮</strong> —— 只柔化你塗到的地方，眼睛、眉毛、嘴唇保持清晰</li>
       <li><strong>還原</strong> —— 把塗過的地方慢慢還原</li>
     </ul>
     <p>
-      筆刷大小與強度各有滑桿。任何時候<strong>按住「原圖」就能跟原始照片對照</strong>，
+      筆刷大小與強度各有滑桿，細節的地方可以雙指放大到八倍。
+      任何時候<strong>按住「原圖」就能跟原始照片對照</strong>，
       放開回到編輯後的版本 —— 修過頭的時候這個最有用。
     </p>
 
@@ -354,7 +373,10 @@
     <p>
       免費版每天可以匯出兩張，功能完全不打折 —— 沒有浮水印，不限制筆刷或滑桿。
       解鎖之後匯出不限次數，未來版本的更新一併包含。
-      實際價格依你所在地區顯示，以 App Store 為準。
+    </p>
+    <p>
+      <strong>解鎖匯出是美金 4.99 元，付一次。</strong>沒有月繳也沒有年繳。
+      實際價格依你所在地區的 App Store 顯示為準。
     </p>
 
     <h2>匯出</h2>
@@ -375,16 +397,16 @@
       <li>需要完整後製流程（調色、去背、合成）的人</li>
       <li>想要濾鏡與風格化效果的人</li>
       <li>Android 使用者 —— 目前只有 iOS</li>
-      <li>iPad 使用者 —— 可以安裝，但目前是 iPhone 版面，沒有針對 iPad 設計</li>
+      <li>想要一鍵「把我修好看」的人 —— 要動哪裡、動多少，是你自己決定的</li>
     </ul>
 
     <h2>系統需求</h2>
-    <p>iPhone，iOS 17.0 以上。支援繁體中文、English、日本語、한국어。</p>
+    <p>iPhone 與 iPad，iOS／iPadOS 17.0 以上。支援繁體中文、English、日本語、한국어、Deutsch。</p>
 
     <h2>常見問題</h2>
     <dl>
       <dt>照片會被上傳嗎？</dt>
-      <dd>不會。所有運算都在你的 iPhone 上完成，開飛航模式也能用。</dd>
+      <dd>不會。所有運算都在你自己的 iPhone 或 iPad 上完成，開飛航模式也能用。</dd>
 
       <dt>需要註冊帳號嗎？</dt>
       <dd>不需要。這個 App 沒有帳號系統。</dd>
@@ -400,6 +422,12 @@
 
       <dt>修壞了怎麼辦？</dt>
       <dd>有復原與重做，也可以按住「原圖」隨時跟原始照片對照。原始照片不會被覆蓋。</dd>
+
+      <dt>iPad 可以用嗎？</dt>
+      <dd>可以，iPadOS 17.0 以上。橫式照片會整張撐滿畫面，不會被關在框裡。</dd>
+
+      <dt>多少錢？</dt>
+      <dd>下載免費，每天可以匯出兩張。解除這個限制是美金 4.99 元，付一次，不是訂閱。</dd>
 
       <dt>有 Android 版嗎？</dt>
       <dd>沒有，目前只有 iOS。</dd>
@@ -443,6 +471,137 @@
     // 與語言模型的檢索，中文使用者點一下就切得過去。
     show('en');
   })();
+</script>
+
+<!--
+  給語言模型與搜尋引擎讀的結構化資料。
+  2026-12-08 加的 —— ChatGPT 佔首次下載約四成，而這一頁是我們唯一
+  自己控制得了的檢索來源。判讀在 AppStore/ChatGPT-推薦來源.md。
+
+  ⚠️ 改了上面的內容，這兩塊要一起改。對不起來比沒有還糟。
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Liquify",
+  "alternateName": ["Liquify: Body & Face Editor", "推肉肉小工具"],
+  "url": "https://sharonchen.design/liquify/",
+  "sameAs": "https://apps.apple.com/app/id6812683646",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Photo & Video",
+  "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+  "inLanguage": ["en", "zh-Hant", "ja", "ko", "de"],
+  "description": "Liquify nudges one part of a photo and leaves the rest alone. Push an arm, a chin or a waistline in, just a little. All editing runs on the device and the app works in airplane mode. No sign-up, no ads and no subscription.",
+  "featureList": [
+    "Five manual brushes: Push, Shrink, Grow, Smooth, Restore",
+    "Automatic sliders once a face is detected: Slim face, Slim chin, Bigger eyes, Smaller nose, Smooth skin",
+    "Pinch to zoom up to 8x",
+    "Hold Original to compare against the untouched photo",
+    "Exports at full original resolution, with no recompression and no watermark",
+    "Keeps capture date and camera information",
+    "Runs entirely on device and works in airplane mode",
+    "Does not request photo library access — uses the system picker and add-only saving",
+    "No sign-up and no ads"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Sharon Chen",
+    "url": "https://sharonchen.design/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Every brush and slider, at full quality and with no watermark. Exports two photos a day."
+    },
+    {
+      "@type": "Offer",
+      "name": "Unlimited exports",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "description": "One-time purchase that removes the daily export limit. Not a subscription and never auto-renews."
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my photos uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs on your iPhone or iPad, and the app works in airplane mode. It does not ask for photo library access — it uses the system photo picker and only ever receives the single photo you chose, and saving uses the Add Photos Only permission."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no account system and no sign-up." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Liquify a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Unlimited exports are a one-time US$4.99 purchase with no auto-renewal. There is no monthly or yearly plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Liquify cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Downloading is free and includes every brush and slider, with two exports a day. Removing that daily limit is a one-time US$4.99 purchase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the free version add a watermark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The only limit is two exports per day. Quality and features are identical, and nothing is watermarked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Liquify edit bodies, or only faces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. The automatic sliders are for faces; the manual brushes work anywhere in the photo, including arms, waistline and clothing. If no face is found, the sliders step aside and the brushes still work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I overdo it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is undo and redo, a Restore brush that paints the original back, and you can hold Original at any time to compare. Your original photo is never overwritten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Liquify work on iPad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on iPad with iPadOS 17.0 or later. A landscape photo fills the screen rather than sitting in a frame."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an Android version of Liquify?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, iOS and iPadOS only." }
+    }
+  ]
+}
 </script>
 </body>
 </html>
